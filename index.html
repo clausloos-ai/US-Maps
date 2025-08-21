@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Visited States Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    svg {
+      width: 90%;
+      height: auto;
+      margin-top: 20px;
+    }
+    .state {
+      fill: #ccc;
+      stroke: #fff;
+      stroke-width: 1;
+      cursor: pointer;
+    }
+    .visited {
+      fill: #4CAF50 !important;
+    }
+    #counter {
+      margin-top: 10px;
+      font-size: 1.2em;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Click on the States You've Visited</h1>
+  <div id="counter">Visited States: 0</div>
+  <svg viewBox="0 0 1000 600">
+    <!-- All 50 states represented as simplified rectangles for demonstration -->
+    <!-- Western States -->
+    <path id="WA" class="state" d="M50,50 L100,50 L100,100 L50,100 Z" title="Washington" />
+    <path id="OR" class="state" d="M50,110 L100,110 L100,160 L50,160 Z" title="Oregon" />
+    <path id="CA" class="state" d="M50,170 L100,170 L100,220 L50,220 Z" title="California" />
+    <path id="NV" class="state" d="M110,170 L160,170 L160,220 L110,220 Z" title="Nevada" />
+    <path id="AZ" class="state" d="M110,230 L160,230 L160,280 L110,280 Z" title="Arizona" />
+    <!-- Central States -->
+    <path id="TX" class="state" d="M300,300 L350,300 L350,350 L300,350 Z" title="Texas" />
+    <path id="OK" class="state" d="M300,250 L350,250 L350,290 L300,290 Z" title="Oklahoma" />
+    <path id="KS" class="state" d="M300,200 L350,200 L350,240 L300,240 Z" title="Kansas" />
+    <path id="NE" class="state" d="M300,150 L350,150 L350,190 L300,190 Z" title="Nebraska" />
+    <path id="SD" class="state" d="M300,100 L350,100 L350,140 L300,140 Z" title="South Dakota" />
+    <path id="ND" class="state" d="M300,50 L350,50 L350,90 L300,90 Z" title="North Dakota" />
+    <!-- Midwest -->
+    <path id="MN" class="state" d="M360,50 L410,50 L410,100 L360,100 Z" title="Minnesota" />
+    <path id="IA" class="state" d="M360,110 L410,110 L410,160 L360,160 Z" title="Iowa" />
+    <path id="MO" class="state" d="M360,170 L410,170 L410,220 L360,220 Z" title="Missouri" />
+    <path id="WI" class="state" d="M420,50 L470,50 L470,100 L420,100 Z" title="Wisconsin" />
+    <path id="IL" class="state" d="M420,110 L470,110 L470,160 L420,160 Z" title="Illinois" />
+    <path id="IN" class="state" d="M480,110 L530,110 L530,160 L480,160 Z" title="Indiana" />
+    <path id="OH" class="state" d="M540,110 L590,110 L590,160 L540,160 Z" title="Ohio" />
+    <!-- Southeast -->
+    <path id="AR" class="state" d="M360,230 L410,230 L410,280 L360,280 Z" title="Arkansas" />
+    <path id="LA" class="state" d="M360,290 L410,290 L410,340 L360,340 Z" title="Louisiana" />
+    <path id="MS" class="state" d="M420,290 L470,290 L470,340 L420,340 Z" title="Mississippi" />
+    <path id="AL" class="state" d="M480,290 L530,290 L530,340 L480,340 Z" title="Alabama" />
+    <path id="GA" class="state" d="M540,290 L590,290 L590,340 L540,340 Z" title="Georgia" />
+    <path id="FL" class="state" d="M600,290 L650,290 L650,340 L600,340 Z" title="Florida" />
+    <!-- Northeast -->
+    <path id="PA" class="state" d="M600,150 L650,150 L650,200 L600,200 Z" title="Pennsylvania" />
+    <path id="NY" class="state" d="M660,150 L710,150 L710,200 L660,200 Z" title="New York" />
+    <path id="NJ" class="state" d="M720,150 L770,150 L770,200 L720,200 Z" title="New Jersey" />
+    <path id="CT" class="state" d="M780,150 L830,150 L830,200 L780,200 Z" title="Connecticut" />
+    <path id="RI" class="state" d="M840,150 L890,150 L890,200 L840,200 Z" title="Rhode Island" />
+    <path id="MA" class="state" d="M900,150 L950,150 L950,200 L900,200 Z" title="Massachusetts" />
+    <path id="VT" class="state" d="M900,100 L950,100 L950,140 L900,140 Z" title="Vermont" />
+    <path id="NH" class="state" d="M840,100 L890,100 L890,140 L840,140 Z" title="New Hampshire" />
+    <path id="ME" class="state" d="M780,100 L830,100 L830,140 L780,140 Z" title="Maine" />
+    <!-- Other States -->
+    <path id="MI" class="state" d="M480,50 L530,50 L530,100 L480,100 Z" title="Michigan" />
+    <path id="KY" class="state" d="M480,170 L530,170 L530,220 L480,220 Z" title="Kentucky" />
+    <path id="TN" class="state" d="M540,170 L590,170 L590,220 L540,220 Z" title="Tennessee" />
+    <path id="NC" class="state" d="M600,170 L650,170 L650,220 L600,220 Z" title="North Carolina" />
+    <path id="SC" class="state" d="M660,170 L710,170 L710,220 L660,220 Z" title="South Carolina" />
+    <path id="VA" class="state" d="M600,110 L650,110 L650,140 L600,140 Z" title="Virginia" />
+    <path id="WV" class="state" d="M660,110 L710,110 L710,140 L660,140 Z" title="West Virginia" />
+    <path id="DE" class="state" d="M720,110 L770,110 L770,140 L720,140 Z" title="Delaware" />
+    <path id="MD" class="state" d="M780,110 L830,110 L830,140 L780,140 Z" title="Maryland" />
+    <path id="DC" class="state" d="M840,110 L850,110 L850,120 L840,120 Z" title="District of Columbia" />
+    <path id="NM" class="state" d="M200,230 L250,230 L250,280 L200,280 Z" title="New Mexico" />
+    <path id="CO" class="state" d="M200,170 L250,170 L250,220 L200,220 Z" title="Colorado" />
+    <path id="UT" class="state" d="M160,170 L190,170 L190,220 L160,220 Z" title="Utah" />
+    <path id="WY" class="state" d="M200,110 L250,110 L250,160 L200,160 Z" title="Wyoming" />
+    <path id="MT" class="state" d="M200,50 L250,50 L250,100 L200,100 Z" title="Montana" />
+    <path id="ID" class="state" d="M160,50 L190,50 L190,100 L160,100 Z" title="Idaho" />
+    <path id="AK" class="state" d="M50,400 L150,400 L150,450 L50,450 Z" title="Alaska" />
+    <path id="HI" class="state" d="M200,400 L250,400 L250,450 L200,450 Z" title="Hawaii" />
+  </svg>
+
+  <script>
+    const visitedStates = JSON.parse(localStorage.getItem('visitedStates') || '{}');
+    const counter = document.getElementById('counter');
+
+    function updateCounter() {
+      const count = Object.values(visitedStates).filter(Boolean).length;
+      counter.textContent = `Visited States: ${count}`;
+    }
+
+    document.querySelectorAll('.state').forEach(state => {
+      const id = state.id;
+      if (visitedStates[id]) {
+        state.classList.add('visited');
+      }
+
+      state.addEventListener('click', () => {
+        state.classList.toggle('visited');
+        visitedStates[id] = state.classList.contains('visited');
+        localStorage.setItem('visitedStates', JSON.stringify(visitedStates));
+        updateCounter();
+      });
+    });
+
+    updateCounter();
+  </script>
+</body>
+</html>
